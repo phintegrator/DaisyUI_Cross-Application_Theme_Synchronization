@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Application A - Multi-Theme System</title>
+  
+  <!-- daisyUI CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/daisyui@4.4.19/dist/full.min.css" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body>
+  <!-- Navigation with Theme Selector -->
+  <div class="navbar bg-base-100 shadow-lg">
+    <div class="flex-1">
+      <a class="btn btn-ghost text-xl">Application A</a>
+    </div>
+    <div class="flex-none">
+      <select id="theme-selector" class="select select-bordered select-sm">
+        <option disabled selected>Choose theme</option>
+        <optgroup label="Light Themes">
+          <option value="light">Light</option>
+          <option value="cupcake">Cupcake</option>
+          <option value="bumblebee">Bumblebee</option>
+          <option value="emerald">Emerald</option>
+          <option value="corporate">Corporate</option>
+          <option value="winter">Winter</option>
+          <option value="garden">Garden</option>
+          <option value="lofi">Lofi</option>
+          <option value="pastel">Pastel</option>
+          <option value="fantasy">Fantasy</option>
+          <option value="wireframe">Wireframe</option>
+          <option value="cmyk">CMYK</option>
+          <option value="autumn">Autumn</option>
+          <option value="retro">Retro</option>
+          <option value="valentine">Valentine</option>
+        </optgroup>
+        <optgroup label="Dark Themes">
+          <option value="dark">Dark</option>
+          <option value="synthwave">Synthwave</option>
+          <option value="halloween">Halloween</option>
+          <option value="forest">Forest</option>
+          <option value="black">Black</option>
+          <option value="luxury">Luxury</option>
+          <option value="dracula">Dracula</option>
+          <option value="business">Business</option>
+          <option value="night">Night</option>
+          <option value="coffee">Coffee</option>
+          <option value="dim">Dim</option>
+          <option value="sunset">Sunset</option>
+        </optgroup>
+      </select>
+    </div>
+  </div>
+
+  <!-- Main Content -->
+  <div class="hero min-h-screen bg-base-200">
+    <div class="hero-content text-center">
+      <div class="max-w-2xl">
+        <h1 class="text-5xl font-bold mb-4">Application A</h1>
+        <p class="text-lg mb-6">
+          Current Theme: <span id="current-theme" class="badge badge-primary badge-lg"></span>
+        </p>
+        <div class="alert alert-info">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" class="stroke-current shrink-0 w-6 h-6">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+          </svg>
+          <span>Change the theme here and watch it synchronize to Application B!</span>
+        </div>
+        
+        <div class="alert alert-success mt-4">
+          <svg xmlns="http://www.w3.org/2000/svg" class="stroke-current shrink-0 h-6 w-6" fill="none" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg>
+          <span>Changes from Application B will also sync here!</span>
+        </div>
+        
+        <div class="mt-8">
+          <div class="card w-96 bg-base-100 shadow-xl">
+            <div class="card-body">
+              <h2 class="card-title">Theme Controls</h2>
+              <div class="grid grid-cols-2 gap-2">
+                <button class="btn btn-primary" onclick="setTheme('light')">Light</button>
+                <button class="btn btn-secondary" onclick="setTheme('dark')">Dark</button>
+                <button class="btn btn-accent" onclick="setTheme('synthwave')">Synthwave</button>
+                <button class="btn btn-info" onclick="setTheme('cupcake')">Cupcake</button>
+                <button class="btn btn-success" onclick="setTheme('emerald')">Emerald</button>
+                <button class="btn btn-warning" onclick="setTheme('halloween')">Halloween</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Theme Sync Manager -->
+  <script src="../theme-sync-manager.js"></script>
+  <script>
+    // Initialize theme manager
+    const themeManager = new ThemeSyncManager({
+      storageKey: 'shared-daisy-theme',
+      channelName: 'theme-sync-channel',
+      defaultTheme: 'light'
+    });
+
+    // UI Controller
+    const themeSelector = document.getElementById('theme-selector');
+    const currentThemeDisplay = document.getElementById('current-theme');
+
+    // Set initial selector value
+    function updateUI() {
+      const currentTheme = themeManager.getCurrentTheme();
+      themeSelector.value = currentTheme;
+      currentThemeDisplay.textContent = currentTheme.toUpperCase();
+    }
+
+    // Handle theme selection
+    themeSelector.addEventListener('change', (event) => {
+      themeManager.setTheme(event.target.value);
+      updateUI();
+    });
+
+    // Quick theme setter function
+    function setTheme(theme) {
+      themeManager.setTheme(theme);
+      updateUI();
+    }
+
+    // Listen for theme changes from other applications
+    window.addEventListener('themechange', () => {
+      updateUI();
+      console.log('Theme synchronized from another application');
+    });
+
+    // Initialize UI
+    updateUI();
+  </script>
+</body>
+</html>
